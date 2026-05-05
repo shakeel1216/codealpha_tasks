@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FYP Level Music Streaming System</title>
+<style>
+:root{
+  --bg:#0b1220;
+  --card:#111827;
+  --muted:#9ca3af;
+  --primary:#2563eb;
+  --border:#1f2937;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui;}
+
+body{
+  background:var(--bg);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  padding:20px;
+}
+
+.app{
+  width:100%;
+  max-width:1200px;
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 25px 80px rgba(0,0,0,0.7);
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 20px;
+  background:#1f2937;
+}
+
+header h1{font-size:18px;}
+
+.badge{
+  font-size:12px;
+  color:#a5b4fc;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  min-height:650px;
+}
+
+.sidebar{
+  background:#0f172a;
+  border-right:1px solid var(--border);
+  padding:10px;
+  overflow-y:auto;
+}
+
+.section-title{
+  font-size:12px;
+  color:var(--muted);
+  margin:12px 0 6px;
+}
+
+.song{
+  padding:10px;
+  margin-bottom:6px;
+  border-radius:10px;
+  cursor:pointer;
+  background:#0b1220;
+}
+
+.song:hover{background:#1f2937;}
+.active{background:var(--primary);}
+
+.main{
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.card{
+  background:#111827;
+  padding:15px;
+  border-radius:12px;
+}
+
+input,button{
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  outline:none;
+  margin-top:5px;
+}
+
+button{
+  background:var(--primary);
+  color:white;
+  cursor:pointer;
+}
+
+button:hover{opacity:0.9;}
+
+.controls button{
+  margin:5px;
+}
+
+.meta{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.auth{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.auth-box{
+  width:320px;
+  background:#111827;
+  padding:20px;
+  border-radius:12px;
+}
+
+.hidden{display:none;}
+</style>
+</head>
+<body>
+
+<!-- AUTH SYSTEM -->
+<div class="auth" id="auth">
+  <div class="auth-box">
+    <h3>FYP Music System Login</h3>
+    <input id="user" placeholder="Enter Username" />
+    <input id="pass" type="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<div class="app">
+
+<header>
+  <h1>🎵 Music Player</h1>
+  <span class="badge">Enjoy your music here</span>
+</header>
+
+<div class="grid">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+  <div class="section-title">Upload Music</div>
+  <input type="file" id="file" multiple accept="audio/*" />
+
+  <div class="section-title">Search</div>
+  <input id="search" oninput="filterSongs()" placeholder="Search songs..." />
+
+  <div class="section-title">Playlist</div>
+  <div id="list"></div>
+
+  <div class="section-title">Favorites ❤️</div>
+  <div id="fav"></div>
+
+</div>
+
+<!-- MAIN PLAYER -->
+<div class="main">
+
+  <div class="card">
+    <h2 id="title">No Song Selected</h2>
+    <p class="meta" id="artist">Artist</p>
+    <p class="meta" id="duration">00:00</p>
+
+    <audio id="audio"></audio>
+
+    <div class="controls">
+      <button onclick="prev()">⏮</button>
+      <button onclick="toggle()">▶/⏸</button>
+      <button onclick="next()">⏭</button>
+      <button onclick="fav()">❤️</button>
+      <button onclick="shuffle()">🔀</button>
+    </div>
+  </div>
+
+ 
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+// ---------- DATABASE (LOCAL STORAGE SIMULATION) ----------
+let songs = JSON.parse(localStorage.getItem("songs")) || [
+  {name:"Tum Hi Aana",artist:"Urdu Mix",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",fav:false},
+  {name:"Pasoori Style",artist:"Coke Studio",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",fav:false},
+  {name:"Ae Dil Instrumental",artist:"Bollywood",url:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",fav:false}
+];
+
+let index=0;
+let filtered=songs;
+
+const audio=document.getElementById("audio");
+
+function save(){localStorage.setItem("songs",JSON.stringify(songs));}
+
+// ---------- AUTH ----------
+function login(){
+  let u=document.getElementById("user").value;
+  if(u){
+    localStorage.setItem("user",u);
+    document.getElementById("auth").classList.add("hidden");
+  }
+}
+
+if(localStorage.getItem("user")){
+  document.getElementById("auth").classList.add("hidden");
+}
+
+// ---------- RENDER ----------
+function render(list=songs){
+  let box=document.getElementById("list");
+  box.innerHTML="";
+
+  list.forEach((s,i)=>{
+    let d=document.createElement("div");
+    d.className="song";
+    d.innerHTML=`<b>${s.name}</b><br><small>${s.artist}</small>`;
+    d.onclick=()=>play(i,list);
+    box.appendChild(d);
+  });
+
+  renderFav();
+}
+
+function play(i,list){
+  filtered=list;
+  index=i;
+  audio.src=list[i].url;
+  document.getElementById("title").innerText=list[i].name;
+  document.getElementById("artist").innerText=list[i].artist;
+  audio.play();
+}
+
+// ---------- CONTROLS ----------
+function toggle(){audio.paused?audio.play():audio.pause();}
+function next(){if(index<filtered.length-1)play(index+1,filtered);}
+function prev(){if(index>0)play(index-1,filtered);}
+function shuffle(){play(Math.floor(Math.random()*filtered.length),filtered);}
+
+// ---------- FAVORITES ----------
+function fav(){
+  songs[index].fav=!songs[index].fav;
+  save();
+  render();
+}
+
+function renderFav(){
+  let f=document.getElementById("fav");
+  f.innerHTML="";
+  songs.filter(s=>s.fav).forEach(s=>{
+    let d=document.createElement("div");
+    d.className="song";
+    d.innerText=s.name;
+    f.appendChild(d);
+  });
+}
+
+// ---------- SEARCH ----------
+function filterSongs(){
+  let v=document.getElementById("search").value.toLowerCase();
+  filtered=songs.filter(s=>s.name.toLowerCase().includes(v)||s.artist.toLowerCase().includes(v));
+  render(filtered);
+}
+
+// ---------- UPLOAD ----------
+file.onchange=(e)=>{
+  [...e.target.files].forEach(f=>{
+    songs.push({
+      name:f.name.replace(/\.[^/.]+$/,""),
+      artist:"Local Device",
+      url:URL.createObjectURL(f),
+      fav:false
+    });
+  });
+  save();
+  render();
+};
+
+// ---------- DURATION ----------
+audio.onloadedmetadata=()=>{
+  let d=Math.floor(audio.duration);
+  document.getElementById("duration").innerText=
+  `${Math.floor(d/60)}:${(d%60).toString().padStart(2,"0")}`;
+};
+
+render();
+
+</script>
+
+</body>
+</html>

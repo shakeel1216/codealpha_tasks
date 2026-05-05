@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shakeel Ahmad Shah Portfolio</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* HERO */
+.hero{
+    background: linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    padding:100px 0;
+}
+
+/* SKILLS */
+.skills .card{
+    transition:0.3s;
+}
+.skills .card:hover{
+    transform:scale(1.08);
+    background:#0d6efd;
+    color:white;
+}
+
+/* PROJECTS */
+.project-img{
+    height:200px;
+    object-fit:cover;
+}
+.card{
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* BUTTON */
+.btn-primary{
+    border-radius:25px;
+}
+
+/* FOOTER */
+footer a:hover{
+    color:#0d6efd !important;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+<div class="container">
+
+<a class="navbar-brand fw-bold" href="#">Shakeel Ahmad Shah</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+
+<section id="home" class="hero">
+<div class="container">
+<div class="row align-items-center">
+
+<div class="col-md-6">
+<h1>Hello, I'm <b>Shakeel Ahmad Shah</b></h1>
+<h4 class="text-info">Frontend Web Developer</h4>
+
+<p>
+I build modern, responsive, and user-friendly websites using HTML, CSS,
+Bootstrap, and JavaScript. Passionate about learning and improving every day.
+</p>
+
+<a href="#projects" class="btn btn-primary">View My Work</a>
+</div>
+
+<div class="col-md-6 text-center">
+<img src="my.jpeg" class="img-fluid rounded-circle shadow" width="280">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="py-5">
+<div class="container">
+
+<h2 class="text-center mb-4">About Me</h2>
+
+<div class="card shadow">
+<div class="card-body">
+
+<p>
+I am <b>Shakeel Ahmad Shah</b>, a passionate and dedicated frontend web developer
+with a strong interest in building modern, responsive, and user-friendly websites.
+I focus on writing clean, efficient code and continuously improving my technical skills.
+</p>
+
+<p>
+Currently pursuing a degree in <b>BS Computer Science</b>, I have developed a solid
+foundation in web technologies including HTML, CSS, Bootstrap, and JavaScript.
+I enjoy transforming ideas into real-world web applications.
+</p>
+
+<p>
+My goal is to grow as a professional developer by working on real-world projects,
+collaborating with teams, and contributing to impactful digital solutions.
+</p>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills py-5 bg-light">
+<div class="container">
+
+<h2 class="text-center mb-4">Technical Skills</h2>
+
+<div class="mb-4">
+<label>HTML</label>
+<div class="progress">
+<div class="progress-bar bg-success" style="width:90%">90%</div>
+</div>
+</div>
+
+<div class="mb-4">
+<label>CSS</label>
+<div class="progress">
+<div class="progress-bar bg-info" style="width:85%">85%</div>
+</div>
+</div>
+
+<div class="mb-4">
+<label>Bootstrap</label>
+<div class="progress">
+<div class="progress-bar bg-primary" style="width:80%">80%</div>
+</div>
+</div>
+
+<div class="mb-4">
+<label>JavaScript</label>
+<div class="progress">
+<div class="progress-bar bg-warning" style="width:70%">70%</div>
+</div>
+</div>
+
+<div class="mb-4">
+<label>Git & GitHub</label>
+<div class="progress">
+<div class="progress-bar bg-dark" style="width:65%">65%</div>
+</div>
+</div>
+
+<div class="mb-4">
+<label>UI/UX Design</label>
+<div class="progress">
+<div class="progress-bar bg-danger" style="width:75%">75%</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="py-5">
+<div class="container">
+
+<h2 class="text-center mb-4">Projects</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="Tech-skills-2022-1.png" class="card-img-top project-img">
+<div class="card-body">
+<h5>HTML Website</h5>
+<p>Simple static website using HTML.</p>
+<a href="task7.html" class="btn btn-primary" target="_blank">View Project</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="Tech-Hub.avif" class="card-img-top project-img">
+<div class="card-body">
+<h5>CSS Layout</h5>
+<p>Responsive layout using CSS.</p>
+<a href="task6.html" class="btn btn-primary" target="_blank">View Project</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow">
+<img src="tech-companies.jpg" class="card-img-top project-img">
+<div class="card-body">
+<h5>Bootstrap Website</h5>
+<p>Responsive Bootstrap project.</p>
+<a href="task5.html" class="btn btn-primary" target="_blank">View Project</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="py-5 bg-light">
+<div class="container">
+
+<h2 class="text-center mb-4">Contact Me</h2>
+
+<form>
+<div class="mb-3">
+<label>Name</label>
+<input type="text" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input type="email" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Message</label>
+<textarea class="form-control" rows="4"></textarea>
+</div>
+
+<button class="btn btn-success">Submit</button>
+</form>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="bg-dark text-white text-center p-4">
+
+<h5>Shakeel Ahmad Shah</h5>
+
+<p>
+This website belongs to me. No unauthorized copying allowed.
+</p>
+
+<p>
+<a href="https://wa.me/923336513634" target="_blank" class="text-white">
+<i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp
+</a> |
+
+<a href="https://www.linkedin.com/in/shakeel-ahmad-3558b6391" target="_blank" class="text-white">
+<i class="fab fa-linkedin"></i> LinkedIn
+</a> |
+
+<a href="mailto:shakeelahmadshah01@gmail.com" class="text-white">
+<i class="fas fa-envelope"></i> Gmail
+</a>
+</p>
+
+<p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

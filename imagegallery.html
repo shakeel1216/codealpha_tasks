@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Image Gallery</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI';}
+body{background:#0f172a;color:white;scroll-behavior:smooth}
+
+/* HERO SECTION */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.7)),
+  url('https://picsum.photos/id/1018/1200/800');
+  background-size:cover;
+}
+.hero h1{font-size:3rem;}
+.hero p{max-width:600px;margin:20px 0;opacity:0.8;}
+.hero a{
+  padding:12px 25px;
+  background:#38bdf8;
+  color:white;
+  text-decoration:none;
+  border-radius:25px;
+}
+
+/* SECTION */
+section{padding:50px 20px;text-align:center;}
+section h2{margin-bottom:10px;}
+section p{opacity:0.7;margin-bottom:20px;}
+
+/* FILTER */
+.filters button{
+  padding:10px 20px;margin:5px;border:none;
+  border-radius:20px;cursor:pointer;
+  background:#1e293b;color:white;
+}
+.filters .active, .filters button:hover{
+  background:#38bdf8;
+}
+
+/* GALLERY */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px;
+}
+.card{
+  background:#1e293b;
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.3s;
+}
+.card:hover{transform:translateY(-5px);}
+.card img{width:100%;height:200px;object-fit:cover;}
+.card h3{padding:10px;}
+.card p{padding:0 10px 10px;font-size:14px;opacity:0.7;}
+
+/* LIGHTBOX */
+.lightbox{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+  display:none;flex-direction:column;
+  justify-content:center;align-items:center;
+}
+.lightbox img{max-width:80%;border-radius:10px;}
+.lightbox p{margin-top:10px;}
+.controls button{
+  margin:10px;padding:10px 15px;border:none;
+  cursor:pointer;border-radius:5px;
+}
+.close{
+  position:absolute;top:20px;right:30px;
+  font-size:30px;cursor:pointer;
+}
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Modern Image Gallery</h1>
+  <p>
+    Explore a curated collection of beautiful images across nature, city life,
+    and technology. This gallery demonstrates responsive design, filtering,
+    and interactive UI features.
+  </p>
+  <a href="#gallerySection">Explore Gallery</a>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <h2>About This Project</h2>
+  <p>
+    This project is built using HTML, CSS, and JavaScript as part of a frontend
+    development internship. It showcases skills like responsive layouts,
+    filtering systems, lightbox previews, and modern UI design.
+  </p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallerySection">
+  <h2>Gallery</h2>
+  <p>Browse images by category</p>
+
+  <div class="filters">
+    <button class="active" onclick="filter('all')">All</button>
+    <button onclick="filter('nature')">Nature</button>
+    <button onclick="filter('city')">City</button>
+    <button onclick="filter('tech')">Technology</button>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <span class="close" onclick="closeLightbox()">✖</span>
+  <img id="lightImg">
+  <p id="lightText"></p>
+  <div class="controls">
+    <button onclick="change(-1)">⬅ Prev</button>
+    <button onclick="change(1)">Next ➡</button>
+  </div>
+</div>
+
+<script>
+const images = [
+  {src:"https://picsum.photos/id/1015/600",cat:"nature",title:"Mountain View",desc:"A peaceful mountain landscape."},
+  {src:"https://picsum.photos/id/1011/600",cat:"nature",title:"Forest Path",desc:"A calm forest pathway."},
+  {src:"https://picsum.photos/id/1020/600",cat:"nature",title:"River Flow",desc:"Flowing river in the valley."},
+  {src:"https://picsum.photos/id/1012/600",cat:"city",title:"City Lights",desc:"Night city skyline."},
+  {src:"https://picsum.photos/id/1031/600",cat:"city",title:"Urban Life",desc:"Busy streets and buildings."},
+  {src:"https://picsum.photos/id/1043/600",cat:"city",title:"Architecture",desc:"Modern building design."},
+  {src:"https://picsum.photos/id/180/600",cat:"tech",title:"Laptop Setup",desc:"Modern workspace setup."},
+  {src:"https://picsum.photos/id/0/600",cat:"tech",title:"AI Technology",desc:"Future of artificial intelligence."},
+  {src:"https://picsum.photos/id/1/600",cat:"tech",title:"Coding World",desc:"Programming environment."}
+];
+
+let filtered = [...images];
+let index = 0;
+
+function display(data){
+  const g = document.getElementById("gallery");
+  g.innerHTML="";
+  data.forEach((img,i)=>{
+    g.innerHTML+=`
+      <div class="card" onclick="openLightbox(${i})">
+        <img src="${img.src}">
+        <h3>${img.title}</h3>
+        <p>${img.desc}</p>
+      </div>`;
+  });
+}
+
+function filter(cat){
+  document.querySelectorAll(".filters button")
+  .forEach(b=>b.classList.remove("active"));
+  event.target.classList.add("active");
+
+  filtered = cat==="all"?images:images.filter(i=>i.cat===cat);
+  display(filtered);
+}
+
+function openLightbox(i){
+  index=i;
+  document.getElementById("lightbox").style.display="flex";
+  document.getElementById("lightImg").src=filtered[index].src;
+  document.getElementById("lightText").innerText=filtered[index].title+" - "+filtered[index].desc;
+}
+
+function closeLightbox(){
+  document.getElementById("lightbox").style.display="none";
+}
+
+function change(step){
+  index=(index+step+filtered.length)%filtered.length;
+  openLightbox(index);
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") change(1);
+  if(e.key==="ArrowLeft") change(-1);
+  if(e.key==="Escape") closeLightbox();
+});
+
+display(images);
+</script>
+
+
+<footer style="background:#020617; padding:30px 20px; text-align:center; margin-top:40px;">
+  
+  <h2 style="margin-bottom:10px;">Shakeel Ahmad Shah</h2>
+  <p style="opacity:0.7; margin-bottom:20px;">
+    This website belongs to Shakeel Ahmad Shah. All rights reserved. No unauthorized copying allowed.
+  </p>
+
+  <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:20px; margin-bottom:20px;">
+
+   
+
+    <a href="https://www.linkedin.com/in/shakeel-ahmad-3558b6391" target="_blank" style="color:white; text-decoration:none;">
+      💼 LinkedIn
+    </a><hr>
+
+    <a href="mailto:shakeelahmadshah01@gmail.com" style="color:white; text-decoration:none;">
+      📧 Gmail
+    </a><hr>
+     <a href="https://wa.me/923336513634" target="_blank" style="color:white; text-decoration:none;">
+  <i class="fab fa-whatsapp" style="color:#25D366; margin-right:8px;"></i>
+  WhatsApp: 03336513634
+</a>
+
+  </div>
+
+  <p style="opacity:0.6; font-size:14px;">
+    © 2026 Shakeel Ahmad Shah | Frontend Developer
+  </p>
+
+</footer>
+</body>
+</html>
